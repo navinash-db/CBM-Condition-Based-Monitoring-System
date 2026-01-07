@@ -1,0 +1,107 @@
+<div class="row g-3 mb-5">
+  <div class="col-md-2">
+    <div class="stats-card h-100 p-3 d-flex flex-column justify-content-between">
+      <div class="d-flex justify-content-between align-items-start">
+        <span class="text-muted small">Total<br />Motors</span>
+        <div class="icon-circle text-teal"><i class="bi bi-speedometer2"></i></div>
+      </div>
+      <h2 class="fw-bold mb-0 text-white">8</h2>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="stats-card card-optimal h-100 p-3 d-flex flex-column justify-content-between">
+      <div class="d-flex justify-content-between align-items-start">
+        <span class="text-muted small">Optimal</span>
+        <div class="icon-circle"><i class="bi bi-check-circle"></i></div>
+      </div>
+      <div>
+        <h2 class="fw-bold mb-0 text-white">5</h2>
+        <small class="text-optimal fw-bold" style="font-size: 0.65rem">↑ 5% from last week</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="stats-card card-warning h-100 p-3 d-flex flex-column justify-content-between">
+      <div class="d-flex justify-content-between align-items-start">
+        <span class="text-muted small">Warning</span>
+        <div class="icon-circle"><i class="bi bi-exclamation-triangle"></i></div>
+      </div>
+      <h2 class="fw-bold mb-0 text-white">2</h2>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="stats-card card-failure h-100 p-3 d-flex flex-column justify-content-between">
+      <div class="d-flex justify-content-between align-items-start">
+        <span class="text-muted small">Failure</span>
+        <div class="icon-circle"><i class="bi bi-x-circle"></i></div>
+      </div>
+      <h2 class="fw-bold mb-0 text-white">1</h2>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="stats-card h-100 p-3 d-flex flex-column justify-content-between">
+      <div class="d-flex justify-content-between align-items-start">
+        <span class="text-muted small">Avg Temp</span>
+        <div class="icon-circle text-info"><i class="bi bi-thermometer-half"></i></div>
+      </div>
+      <div>
+        <h2 class="fw-bold mb-0 text-white">56.9°C</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="stats-card h-100 p-3 d-flex flex-column justify-content-between">
+      <div class="d-flex justify-content-between align-items-start">
+        <span class="text-muted small">Avg<br />Vibration</span>
+        <div class="icon-circle text-teal"><i class="bi bi-activity"></i></div>
+      </div>
+      <div>
+        <h2 class="fw-bold mb-0 text-white">3.6</h2>
+        <small class="text-muted fw-bold">mm/s</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <h5 class="fw-bold mb-1 text-white">Motor Health Monitoring</h5>
+  <p class="text-muted small mb-3">Real-time sensor data from all connected motors</p>
+
+  <div class="stats-card p-0 overflow-hidden">
+    <table class="table table-borderless mb-0 align-middle">
+      <thead class="border-bottom border-dark-subtle">
+        <tr class="text-uppercase">
+          <th class="py-3 ps-4">Motor ID</th>
+          <th class="py-3">Name</th>
+          <th class="py-3">Location</th>
+          <th class="py-3"><i class="bi bi-activity me-1"></i> Vibration</th>
+          <th class="py-3"><i class="bi bi-thermometer me-1"></i> Temp</th>
+          <th class="py-3"><i class="bi bi-speedometer me-1"></i> Speed</th>
+          <th class="py-3">Status</th>
+          <th class="py-3 pe-4 text-end">Last Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of machines" class="border-bottom border-dark-subtle hover-row">
+          <td class="ps-4 text-teal fw-medium small">{{ m.id }}</td>
+          <td class="fw-bold text-white small">{{ m.name }}</td>
+          <td class="text-muted small">{{ m.location }}</td>
+          <td class="text-white small fw-bold">{{ m.vibration }} mm/s</td>
+          <td class="text-white small fw-bold">{{ m.temp }}°C</td>
+          <td class="text-white small fw-bold">{{ m.speed }} RPM</td>
+          <td>
+            <span class="badge rounded-pill px-3 py-2" [ngClass]="getStatusClass(m.status)">
+              ● {{ m.status }}
+            </span>
+          </td>
+          <td class="text-end pe-4 text-muted small">{{ m.updated }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
